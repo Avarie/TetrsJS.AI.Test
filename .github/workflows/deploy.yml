@@ -4,17 +4,18 @@ on:
   push:
     branches:
       - master
+  workflow_dispatch:
 
 jobs:
   deploy:
-    runs-on: win2025 # Use your host runner label (e.g., windows-latest or self-hosted)
+    runs-on: win2025
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Deploy files to IIS via Robocopy
-        shell: pwsh
+        shell: powershell
         run: |
           $source = "${{ github.workspace }}"
           $destination = "C:\inetpub\wwwroot\TetrsJS.AI.Test"
