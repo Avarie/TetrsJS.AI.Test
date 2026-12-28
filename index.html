@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetris JS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>TETRIS</h1>
+    </header>
+
+    <section class="game-layout" aria-label="Tetris game area">
+      <div class="board-wrapper">
+        <canvas id="board" width="300" height="600" aria-label="Tetris playfield"></canvas>
+        <div id="overlay" class="overlay" role="status" aria-live="polite">
+          <div class="overlay-card">
+            <h2 id="overlay-title">TETRIS</h2>
+            <p id="overlay-subtitle">Press Start or Space to play</p>
+            <button id="overlay-btn" type="button" class="btn btn-primary">Start Game</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="panel">
+          <h2>Next</h2>
+          <canvas id="next" width="120" height="120" aria-label="Next piece preview"></canvas>
+        </div>
+
+        <div class="panel stats">
+          <div class="stat">
+            <span class="stat-label">Score</span>
+            <span id="score" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Lines</span>
+            <span id="lines" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Level</span>
+            <span id="level" class="stat-value">1</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Best</span>
+            <span id="high-score" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <div class="panel actions">
+          <button id="start-btn" type="button" class="btn btn-primary">Start / Restart</button>
+          <button id="pause-btn" type="button" class="btn btn-secondary" disabled>Pause</button>
+        </div>
+
+        <div class="panel controls-help">
+          <h2>Controls</h2>
+          <ul>
+            <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Move</li>
+            <li><kbd>&uarr;</kbd> / <kbd>X</kbd> Rotate CW</li>
+            <li><kbd>Z</kbd> Rotate CCW</li>
+            <li><kbd>&darr;</kbd> Soft Drop</li>
+            <li><kbd>Space</kbd> Hard Drop</li>
+            <li><kbd>P</kbd> Pause</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <section class="touch-controls" aria-label="Touch controls">
+      <button type="button" class="btn btn-control" data-action="left" aria-label="Move Left">&larr;</button>
+      <button type="button" class="btn btn-control" data-action="rotateCW" aria-label="Rotate">Rotate</button>
+      <button type="button" class="btn btn-control" data-action="down" aria-label="Soft Drop">&darr;</button>
+      <button type="button" class="btn btn-control" data-action="right" aria-label="Move Right">&rarr;</button>
+      <button type="button" class="btn btn-control btn-drop" data-action="hardDrop" aria-label="Hard Drop">Drop</button>
+    </section>
+  </main>
+
+  <script src="tetris.js"></script>
+</body>
+</html>
